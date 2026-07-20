@@ -1,0 +1,170 @@
+﻿<Window x:Class="Spendly.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Spendly"
+        Title="Spendly" Height="860" Width="1480"
+        WindowStartupLocation="CenterScreen"
+        MinHeight="680" MinWidth="1100"
+        Background="#F7F8F6"
+        FontFamily="Segoe UI">
+
+    <!-- ============================================================
+         SPENDLY  ·  MainWindow shell
+         Palette:  Forest #0F4C4A | Canvas #F7F8F6 | Mint #2DD4A7
+                   Coral #F2766B | Ink #15302E | Slate #6B7C7A
+         Display font: Poppins (falls back to Segoe UI if not installed)
+         ============================================================ -->
+
+    <Window.Resources>
+
+        <!-- Brand brushes -->
+        <SolidColorBrush x:Key="Forest"  Color="#0F4C4A"/>
+        <SolidColorBrush x:Key="ForestDeep" Color="#0A3331"/>
+        <SolidColorBrush x:Key="Canvas"  Color="#F7F8F6"/>
+        <SolidColorBrush x:Key="Mint"    Color="#2DD4A7"/>
+        <SolidColorBrush x:Key="Coral"   Color="#F2766B"/>
+        <SolidColorBrush x:Key="Ink"     Color="#15302E"/>
+        <SolidColorBrush x:Key="Slate"   Color="#6B7C7A"/>
+        <SolidColorBrush x:Key="Hair"    Color="#E3E8E4"/>
+        <SolidColorBrush x:Key="CardBg"    Color="#FFFFFF"/>
+
+        <FontFamily x:Key="Display">Poppins, Segoe UI</FontFamily>
+
+        <!-- Sidebar nav item -->
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="#9FB6B2"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Bd"
+                                Background="Transparent"
+                                Padding="22,13"
+                                Margin="12,2"
+                                CornerRadius="12">
+                            <StackPanel Orientation="Horizontal">
+                                <Border x:Name="Dot"
+                                        Width="8" Height="8"
+                                        CornerRadius="4"
+                                        Background="Transparent"
+                                        VerticalAlignment="Center"
+                                        Margin="0,0,14,0"/>
+                                <ContentPresenter ContentSource="Header"
+                                                  VerticalAlignment="Center"
+                                                  TextBlock.Foreground="{TemplateBinding Foreground}"
+                                                  TextBlock.FontSize="{TemplateBinding FontSize}"
+                                                  TextBlock.FontWeight="{TemplateBinding FontWeight}"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#103E3C"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0A3331"/>
+                                <Setter TargetName="Dot" Property="Background" Value="#2DD4A7"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- TabControl retemplated as sidebar + content -->
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="248"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- ===== Sidebar ===== -->
+                            <Border Grid.Column="0" Background="{StaticResource Forest}">
+                                <DockPanel LastChildFill="True">
+
+                                    <!-- Brand lockup -->
+                                    <StackPanel DockPanel.Dock="Top" Margin="26,30,26,28">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="34" Height="34"
+                                                    CornerRadius="9"
+                                                    Background="{StaticResource Mint}"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="S"
+                                                           FontFamily="{StaticResource Display}"
+                                                           FontSize="20" FontWeight="Bold"
+                                                           Foreground="{StaticResource ForestDeep}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="Spendly"
+                                                       FontFamily="{StaticResource Display}"
+                                                       Foreground="White"
+                                                       FontSize="23" FontWeight="Bold"
+                                                       VerticalAlignment="Center"
+                                                       Margin="12,0,0,0"/>
+                                        </StackPanel>
+                                        <TextBlock Text="Private money tracker"
+                                                   Foreground="#7FA39E"
+                                                   FontSize="11.5"
+                                                   Margin="2,8,0,0"/>
+                                    </StackPanel>
+
+                                    <!-- Footer: privacy reassurance -->
+                                    <StackPanel DockPanel.Dock="Bottom" Margin="20,0,20,22">
+                                        <Border Background="#103E3C"
+                                                CornerRadius="10"
+                                                Padding="14,11">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#128274;" FontSize="13"
+                                                           VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                                <TextBlock Text="Stored only on this PC"
+                                                           Foreground="#9FB6B2"
+                                                           FontSize="11"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Nav items host -->
+                                    <StackPanel IsItemsHost="True" Orientation="Vertical" Margin="0,8,0,0"/>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- ===== Content area ===== -->
+                            <Border Grid.Column="1" Background="{StaticResource Canvas}">
+                                <ContentPresenter ContentSource="SelectedContent"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <TabControl>
+        <TabItem Header="Dashboard">
+            <local:Dashboardview/>
+        </TabItem>
+        <TabItem Header="Transactions">
+            <local:Transactionsview/>
+        </TabItem>
+        <TabItem Header="Reports">
+            <local:Reportsview/>
+        </TabItem>
+        <TabItem Header="Categories">
+            <local:Categoriesview/>
+        </TabItem>
+        <TabItem Header="Import &amp; Tips">
+            <local:Tipsview/>
+        </TabItem>
+    </TabControl>
+</Window>

@@ -1,0 +1,365 @@
+﻿<UserControl x:Class="Spendly.Dashboardview"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <!-- Brand brushes -->
+        <SolidColorBrush x:Key="Forest"     Color="#0F4C4A"/>
+        <SolidColorBrush x:Key="ForestDeep" Color="#0A3331"/>
+        <SolidColorBrush x:Key="Canvas"     Color="#F7F8F6"/>
+        <SolidColorBrush x:Key="Mint"       Color="#2DD4A7"/>
+        <SolidColorBrush x:Key="MintSoft"   Color="#E4F8F1"/>
+        <SolidColorBrush x:Key="Coral"      Color="#F2766B"/>
+        <SolidColorBrush x:Key="CoralSoft"  Color="#FDEAE8"/>
+        <SolidColorBrush x:Key="Ink"        Color="#15302E"/>
+        <SolidColorBrush x:Key="Slate"      Color="#6B7C7A"/>
+        <SolidColorBrush x:Key="Hair"       Color="#E3E8E4"/>
+        <SolidColorBrush x:Key="CardBg"       Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Amber"      Color="#F4B740"/>
+        <FontFamily x:Key="Display">Poppins, Segoe UI</FontFamily>
+
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="22" ShadowDepth="3"
+                          Direction="270" Opacity="0.06" Color="#0F4C4A"/>
+
+        <Style x:Key="PageTitle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        </Style>
+        <Style x:Key="PageSubtitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource Slate}"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+        </Style>
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource Slate}"/>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBg}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect" Value="{StaticResource CardShadow}"/>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Mint}"/>
+            <Setter Property="Foreground" Value="{StaticResource ForestDeep}"/>
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="11" Padding="22,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#26BE95"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="GhostButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource Forest}"/>
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="11" Padding="20,0"
+                                BorderBrush="{StaticResource Hair}" BorderThickness="1.4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#EFF3F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
+            <Setter Property="BorderThickness" Value="1.4"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="11">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Mint}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FieldCombo" TargetType="ComboBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style x:Key="FieldDate" TargetType="DatePicker">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- ========= MAIN STATE (data present) ========= -->
+        <ScrollViewer x:Name="DashboardContent" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="40,34,40,40">
+
+                <!-- Header row -->
+                <Grid>
+                    <StackPanel>
+                        <TextBlock x:Name="GreetingText" Text="Good evening" Style="{StaticResource PageTitle}"/>
+                        <TextBlock x:Name="DashboardDateText"
+                                   Text="Here's your money at a glance"
+                                   Style="{StaticResource PageSubtitle}"/>
+                    </StackPanel>
+                    <Border HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Background="{StaticResource MintSoft}" CornerRadius="9"
+                            Padding="13,8">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource Mint}"
+                                     VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="All data stored locally" FontSize="12"
+                                       Foreground="{StaticResource Forest}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ===== Summary cards (showSummaryCards) ===== -->
+                <UniformGrid Rows="1" Columns="4" Margin="0,28,0,0">
+
+                    <!-- Income -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,9,0">
+                        <StackPanel Margin="22,20">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="30" Height="30" CornerRadius="8" Background="{StaticResource MintSoft}">
+                                    <TextBlock Text="&#8595;" FontSize="15" FontWeight="Bold"
+                                               Foreground="{StaticResource Mint}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Income this month" Style="{StaticResource SectionLabel}"
+                                           VerticalAlignment="Center" Margin="11,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="IncomeValue" Text="$0"
+                                       FontFamily="{StaticResource Display}" FontSize="30" FontWeight="Bold"
+                                       Foreground="{StaticResource Ink}" Margin="0,14,0,0"/>
+                            <TextBlock x:Name="IncomeDelta" Text=""
+                                       FontSize="12" Foreground="{StaticResource Slate}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Expenses -->
+                    <Border Style="{StaticResource Card}" Margin="9,0,9,0">
+                        <StackPanel Margin="22,20">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="30" Height="30" CornerRadius="8" Background="{StaticResource CoralSoft}">
+                                    <TextBlock Text="&#8593;" FontSize="15" FontWeight="Bold"
+                                               Foreground="{StaticResource Coral}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Spent this month" Style="{StaticResource SectionLabel}"
+                                           VerticalAlignment="Center" Margin="11,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="ExpenseValue" Text="$0"
+                                       FontFamily="{StaticResource Display}" FontSize="30" FontWeight="Bold"
+                                       Foreground="{StaticResource Ink}" Margin="0,14,0,0"/>
+                            <TextBlock x:Name="ExpenseDelta" Text=""
+                                       FontSize="12" Foreground="{StaticResource Slate}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Net this month -->
+                    <Border Style="{StaticResource Card}" Margin="9,0,9,0">
+                        <StackPanel Margin="22,20">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="30" Height="30" CornerRadius="8" Background="#EAF0EE">
+                                    <TextBlock Text="=" FontSize="15" FontWeight="Bold"
+                                               Foreground="{StaticResource Forest}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Net this month" Style="{StaticResource SectionLabel}"
+                                           VerticalAlignment="Center" Margin="11,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="NetValue" Text="$0"
+                                       FontFamily="{StaticResource Display}" FontSize="30" FontWeight="Bold"
+                                       Foreground="{StaticResource Forest}" Margin="0,14,0,0"/>
+                            <TextBlock x:Name="NetHint" Text=""
+                                       FontSize="12" Foreground="{StaticResource Slate}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Net this year -->
+                    <Border Style="{StaticResource Card}" Margin="9,0,0,0">
+                        <StackPanel Margin="22,20">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="30" Height="30" CornerRadius="8" Background="#EAF0EE">
+                                    <TextBlock Text="&#9650;" FontSize="12" FontWeight="Bold"
+                                               Foreground="{StaticResource Forest}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Net this year" Style="{StaticResource SectionLabel}"
+                                           VerticalAlignment="Center" Margin="11,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="YearNetValue" Text="$0"
+                                       FontFamily="{StaticResource Display}" FontSize="30" FontWeight="Bold"
+                                       Foreground="{StaticResource Ink}" Margin="0,14,0,0"/>
+                            <TextBlock x:Name="YearNetHint" Text="Jan–Jun 2026"
+                                       FontSize="12" Foreground="{StaticResource Slate}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- ===== Top categories + 6-month trend ===== -->
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1.2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- LEFT: Top spending categories this month -->
+                    <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,9,0">
+                        <StackPanel Margin="22,20">
+                            <TextBlock Text="Top spending this month" Style="{StaticResource SectionLabel}"
+                                       FontSize="14"/>
+                            <StackPanel x:Name="TopCategoriesList" Margin="0,14,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- RIGHT: 6-month net trend sparkline -->
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Margin="9,0,0,0">
+                        <Grid Margin="22,20">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Net trend, last 6 months"
+                                       Style="{StaticResource SectionLabel}" FontSize="14"/>
+                            <lvc:CartesianChart x:Name="TrendChart" Grid.Row="1"
+                                                Margin="0,12,0,0" Height="120"
+                                                TooltipPosition="Hidden"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- ===== Two-column: Insights + Activity ===== -->
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.35*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- LEFT: Insight feed (generateInsights) -->
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <Grid Margin="2,18,2,14">
+                            <TextBlock Text="Insights" Style="{StaticResource SectionLabel}" FontSize="15"/>
+                            <TextBlock Text="Updated just now" FontSize="11.5"
+                                       Foreground="{StaticResource Slate}" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <ItemsControl x:Name="InsightList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}" Margin="0,0,0,12" Padding="16,14">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Accent icon chip -->
+                                            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="11"
+                                                    VerticalAlignment="Top" Margin="0,0,14,0">
+                                                <Border.Background>
+                                                    <SolidColorBrush Color="{Binding AccentColor}" Opacity="0.14"/>
+                                                </Border.Background>
+                                                <TextBlock Text="{Binding Icon}" FontSize="18"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{Binding Title}"
+                                                           FontFamily="{StaticResource Display}" FontSize="14"
+                                                           FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+                                                <TextBlock Text="{Binding Message}" FontSize="12.5"
+                                                           Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                                                           Margin="0,3,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- RIGHT: Recent activity (showRecentActivity) -->
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                        <TextBlock Text="Recent activity" Style="{StaticResource SectionLabel}"
+                                   FontSize="15" Margin="2,18,2,14"/>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel x:Name="RecentList" Margin="8,8"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ========= EMPTY STATE (showEmptyState) ========= -->
+        <!-- Set Visibility=Visible from backend when no transactions exist -->
+        <Border x:Name="EmptyState" Background="{StaticResource Canvas}" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
+                <Border Width="78" Height="78" CornerRadius="20" Background="{StaticResource MintSoft}"
+                        HorizontalAlignment="Center">
+                    <TextBlock Text="&#128176;" FontSize="36"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="Let's see where your money goes"
+                           FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold"
+                           Foreground="{StaticResource Ink}" HorizontalAlignment="Center"
+                           TextAlignment="Center" Margin="0,22,0,0"/>
+                <TextBlock Text="Head to Import &amp; Tips to bring in a bank statement, or add transactions from the Transactions tab."
+                           FontSize="13.5" Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                           TextAlignment="Center" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

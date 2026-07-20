@@ -1,0 +1,402 @@
+﻿<UserControl x:Class="Spendly.Tipsview"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <!-- Brand brushes -->
+        <SolidColorBrush x:Key="Forest"     Color="#0F4C4A"/>
+        <SolidColorBrush x:Key="ForestDeep" Color="#0A3331"/>
+        <SolidColorBrush x:Key="Canvas"     Color="#F7F8F6"/>
+        <SolidColorBrush x:Key="Mint"       Color="#2DD4A7"/>
+        <SolidColorBrush x:Key="MintSoft"   Color="#E4F8F1"/>
+        <SolidColorBrush x:Key="Coral"      Color="#F2766B"/>
+        <SolidColorBrush x:Key="CoralSoft"  Color="#FDEAE8"/>
+        <SolidColorBrush x:Key="Ink"        Color="#15302E"/>
+        <SolidColorBrush x:Key="Slate"      Color="#6B7C7A"/>
+        <SolidColorBrush x:Key="Hair"       Color="#E3E8E4"/>
+        <SolidColorBrush x:Key="CardBg"       Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Amber"      Color="#F4B740"/>
+        <FontFamily x:Key="Display">Poppins, Segoe UI</FontFamily>
+
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="22" ShadowDepth="3"
+                          Direction="270" Opacity="0.06" Color="#0F4C4A"/>
+
+        <Style x:Key="PageTitle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+        </Style>
+        <Style x:Key="PageSubtitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource Slate}"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+        </Style>
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource Slate}"/>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBg}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect" Value="{StaticResource CardShadow}"/>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Mint}"/>
+            <Setter Property="Foreground" Value="{StaticResource ForestDeep}"/>
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="11" Padding="22,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#26BE95"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="GhostButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource Forest}"/>
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                CornerRadius="11" Padding="20,0"
+                                BorderBrush="{StaticResource Hair}" BorderThickness="1.4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#EFF3F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
+            <Setter Property="BorderThickness" Value="1.4"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="b" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="11">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Mint}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FieldCombo" TargetType="ComboBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Hair}"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style x:Key="FieldDate" TargetType="DatePicker">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,34,40,40" MaxWidth="900" HorizontalAlignment="Left">
+
+            <!-- Header -->
+            <TextBlock Text="Import &amp; tips" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Bring in months of history from a bank CSV, then a few habits worth trying."
+                       Style="{StaticResource PageSubtitle}"/>
+
+            <!-- ===== IMPORT SECTION ===== -->
+            <Border Style="{StaticResource Card}" Margin="0,26,0,0">
+                <StackPanel Margin="24,22">
+                    <TextBlock Text="Import from a bank statement"
+                               FontFamily="{StaticResource Display}" FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource Ink}"/>
+                    <TextBlock Text="Download a CSV from your bank, choose it below, tell Spendly which columns are which, and import. Everything stays on this PC."
+                               FontSize="13" Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                               Margin="0,6,0,0"/>
+
+                    <!-- Step 1: choose file -->
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button x:Name="ChooseFileButton" Content="Choose CSV file" Width="170"
+                                Click="ChooseCsvFile" Style="{StaticResource PrimaryButton}"/>
+                        <TextBlock x:Name="ChosenFileText" Text="No file chosen"
+                                   FontSize="13" Foreground="{StaticResource Slate}"
+                                   VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Step 2: mapping + preview (hidden until a file is chosen) -->
+                    <StackPanel x:Name="MappingPanel" Visibility="Collapsed" Margin="0,20,0,0">
+
+                        <Border Background="{StaticResource Hair}" Height="1" Margin="0,0,0,18"/>
+
+                        <TextBlock Text="Match your columns"
+                                   FontFamily="{StaticResource Display}" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Ink}" Margin="0,0,0,12"/>
+
+                        <!-- Mapping dropdowns -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                <TextBlock Text="Date column" FontSize="11.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource Slate}" Margin="2,0,0,5"/>
+                                <ComboBox x:Name="DateColumn" Style="{StaticResource FieldCombo}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="4,0,4,0">
+                                <TextBlock Text="Description column" FontSize="11.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource Slate}" Margin="2,0,0,5"/>
+                                <ComboBox x:Name="DescColumn" Style="{StaticResource FieldCombo}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                                <TextBlock Text="Amount column" FontSize="11.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource Slate}" Margin="2,0,0,5"/>
+                                <ComboBox x:Name="AmountColumn" Style="{StaticResource FieldCombo}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Amount sign convention -->
+                        <TextBlock Text="How are amounts shown?" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Slate}" Margin="2,16,0,5"/>
+                        <ComboBox x:Name="AmountConvention" Style="{StaticResource FieldCombo}" Width="360"
+                                  HorizontalAlignment="Left">
+                            <ComboBoxItem Content="Negative = spending, positive = income" IsSelected="True"/>
+                            <ComboBoxItem Content="Positive = spending, negative = income"/>
+                            <ComboBoxItem Content="All amounts are spending"/>
+                        </ComboBox>
+
+                        <!-- Date format -->
+                        <TextBlock Text="Date format" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Slate}" Margin="2,16,0,5"/>
+                        <ComboBox x:Name="DateFormat" Style="{StaticResource FieldCombo}" Width="360"
+                                  HorizontalAlignment="Left">
+                            <ComboBoxItem Content="MM/DD/YYYY" IsSelected="True"/>
+                            <ComboBoxItem Content="DD/MM/YYYY"/>
+                            <ComboBoxItem Content="YYYY-MM-DD"/>
+                            <ComboBoxItem Content="MM-DD-YYYY"/>
+                            <ComboBoxItem Content="DD-MM-YYYY"/>
+                        </ComboBox>
+
+                        <!-- Preview -->
+                        <TextBlock Text="Preview (first 5 rows)" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Slate}" Margin="2,18,0,8"/>
+                        <Border BorderBrush="{StaticResource Hair}" BorderThickness="1" CornerRadius="10">
+                            <DataGrid x:Name="PreviewGrid" AutoGenerateColumns="True"
+                                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                      BorderThickness="0" Background="White" RowBackground="White"
+                                      AlternatingRowBackground="#FBFCFB" IsReadOnly="True"
+                                      CanUserAddRows="False" HorizontalGridLinesBrush="{StaticResource Hair}"
+                                      FontSize="12.5" MaxHeight="180"/>
+                        </Border>
+
+                        <!-- Import button + status -->
+                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                            <Button x:Name="ImportButton" Content="Import transactions" Width="190"
+                                    Click="ImportTransactions" Style="{StaticResource PrimaryButton}"/>
+                            <TextBlock x:Name="ImportStatus" Text=""
+                                       FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Mint}"
+                                       VerticalAlignment="Center" Margin="14,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== TIPS SECTION ===== -->
+            <TextBlock Text="A few habits worth trying" Style="{StaticResource PageTitle}"
+                       FontSize="20" Margin="0,34,0,0"/>
+            <TextBlock Text="No rules, no lectures — just things that work for almost everyone."
+                       Style="{StaticResource PageSubtitle}"/>
+
+            <!-- Tip cards: each pairs a habit with how Spendly helps -->
+            <ItemsControl Margin="0,26,0,0">
+
+                <!-- 01 -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <Grid Margin="24,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="46" Height="46" CornerRadius="13"
+                                Background="{StaticResource MintSoft}" VerticalAlignment="Top">
+                            <TextBlock Text="&#128064;" FontSize="20"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                            <TextBlock Text="Track before you cut"
+                                       FontFamily="{StaticResource Display}" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="Spend one month just recording where money goes — don't change anything yet. You can't fix what you haven't measured, and most people are surprised by what they find."
+                                       FontSize="13.5" Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                                       Margin="0,7,0,0"/>
+                            <TextBlock Text="In Spendly: the Categories view shows your real breakdown after a few weeks of entries."
+                                       FontSize="12.5" Foreground="{StaticResource Forest}" TextWrapping="Wrap"
+                                       FontWeight="Medium" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 02 -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <Grid Margin="24,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="46" Height="46" CornerRadius="13"
+                                Background="#FCF1DA" VerticalAlignment="Top">
+                            <TextBlock Text="&#128260;" FontSize="19"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                            <TextBlock Text="Hunt down quiet subscriptions"
+                                       FontFamily="{StaticResource Display}" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="Recurring charges are easy to forget and add up fast. Once or twice a year, look at everything billing automatically and cancel what you no longer use."
+                                       FontSize="13.5" Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                                       Margin="0,7,0,0"/>
+                            <TextBlock Text="In Spendly: the Dashboard flags recurring charges and totals what they cost you each month."
+                                       FontSize="12.5" Foreground="{StaticResource Forest}" TextWrapping="Wrap"
+                                       FontWeight="Medium" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 03 -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <Grid Margin="24,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="46" Height="46" CornerRadius="13"
+                                Background="#EAF0EE" VerticalAlignment="Top">
+                            <TextBlock Text="&#128200;" FontSize="19"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                            <TextBlock Text="Watch the trend, not the day"
+                                       FontFamily="{StaticResource Display}" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="One expensive week doesn't mean much. The direction over several months is what tells you whether things are getting better or worse."
+                                       FontSize="13.5" Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                                       Margin="0,7,0,0"/>
+                            <TextBlock Text="In Spendly: Reports lays out every month side by side so the trend is easy to read."
+                                       FontSize="12.5" Foreground="{StaticResource Forest}" TextWrapping="Wrap"
+                                       FontWeight="Medium" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 04 -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <Grid Margin="24,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="46" Height="46" CornerRadius="13"
+                                Background="{StaticResource MintSoft}" VerticalAlignment="Top">
+                            <TextBlock Text="&#9878;" FontSize="20"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                            <TextBlock Text="Separate needs from wants"
+                                       FontFamily="{StaticResource Display}" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="When you log an expense, a quick mental note of 'needed it' versus 'wanted it' builds awareness over time — no strict budget required."
+                                       FontSize="13.5" Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                                       Margin="0,7,0,0"/>
+                            <TextBlock Text="In Spendly: use the description field or a custom category to tag the ones you want to watch."
+                                       FontSize="12.5" Foreground="{StaticResource Forest}" TextWrapping="Wrap"
+                                       FontWeight="Medium" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- 05 -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <Grid Margin="24,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="46" Height="46" CornerRadius="13"
+                                Background="#EAF0EE" VerticalAlignment="Top">
+                            <TextBlock Text="&#128197;" FontSize="19"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                            <TextBlock Text="Give it five minutes a month"
+                                       FontFamily="{StaticResource Display}" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{StaticResource Ink}"/>
+                            <TextBlock Text="A short monthly check-in beats a heroic once-a-year cleanup. Pick a date, look at your numbers, adjust, move on. Consistency does the heavy lifting."
+                                       FontSize="13.5" Foreground="{StaticResource Slate}" TextWrapping="Wrap"
+                                       Margin="0,7,0,0"/>
+                            <TextBlock Text="In Spendly: open the Dashboard at month-end — the insights are already waiting."
+                                       FontSize="12.5" Foreground="{StaticResource Forest}" TextWrapping="Wrap"
+                                       FontWeight="Medium" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+            </ItemsControl>
+
+            <!-- Footer note -->
+            <Border Background="#EFF3F0" CornerRadius="12" Padding="20,16" Margin="0,8,0,0">
+                <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="{StaticResource Slate}">
+                    These are general habits, not financial advice. Everyone's situation is different —
+                    use what fits yours.
+                </TextBlock>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
